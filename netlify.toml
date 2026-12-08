@@ -1,5 +1,5 @@
+# Sitio estático: solo se publica la carpeta public/ (marca/, herramientas/ y este archivo no quedan expuestos).
+# Las cabeceras HTTP están en public/_headers. El formulario se envía a contacto.duocapital.cl (servidor propio).
 [build]
-  functions = "netlify/functions"
-
-[functions]
-  node_bundler = "esbuild"
+  publish = "public"
+  command = "echo 'Sitio estático, sin compilación'"
