@@ -28,11 +28,21 @@ d.addEventListener('click',()=>openDoor(i));
 $$('[data-z]').forEach(a=>{if(a.closest('.zs')||a.closest('.res'))return;a.addEventListener('click',()=>{const z=+a.dataset.z;if(a.getAttribute('href')==='#contacto'){fa.value=z;upF()}else{openDoor(z)}closeMenu()})});
 $$('#nav a').forEach(a=>a.addEventListener('click',closeMenu));
 
-/* los cuatro símbolos */
-const zs=$('#zl'),zb=$$('#zl button');
+/* lista de necesidades */
+const zs=$('#zl'),zb=$$('#zl .zr');
 let hov=-1,rtZ=-1,autoZ=0;
 const paint=()=>{const a=hov>=0?hov:rtZ;zb.forEach((b,j)=>{b.classList.toggle('on',j===a);b.classList.toggle('au',a<0&&j===autoZ)});zs.classList.toggle('act',a>=0)};
-zb.forEach((b,i)=>{b.addEventListener('mouseenter',()=>{hov=i;paint()});b.addEventListener('mouseleave',()=>{hov=-1;paint()});b.addEventListener('focus',()=>{hov=i;paint()});b.addEventListener('blur',()=>{hov=-1;paint()});b.addEventListener('click',()=>openDoor(i,true))});
+zb.forEach((b,i)=>{b.addEventListener('mouseenter',()=>{hov=i;paint()});b.addEventListener('mouseleave',()=>{hov=-1;paint()});b.addEventListener('focus',()=>{hov=i;paint()});b.addEventListener('blur',()=>{hov=-1;paint()});b.addEventListener('click',()=>openDoor(i))});
+
+/* menú Empresas */
+const dd=$('#dd'),ddb=$('#ddb');
+const ddSet=o=>{dd.classList.toggle('op',o);ddb.setAttribute('aria-expanded',o)};
+ddb.addEventListener('click',()=>ddSet(!dd.classList.contains('op')));
+dd.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover) and (min-width:961px)').matches)ddSet(true)});
+dd.addEventListener('mouseleave',()=>{if(matchMedia('(hover:hover) and (min-width:961px)').matches)ddSet(false)});
+dd.addEventListener('focusout',e=>{if(!dd.contains(e.relatedTarget))ddSet(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dd.classList.contains('op')){ddSet(false);ddb.focus()}});
+$$('#ddm a').forEach(a=>a.addEventListener('click',()=>ddSet(false)));
 
 /* frase que rota (se detiene con movimiento reducido) */
 const NEEDS=[[0,'capacitar a mi equipo con franquicia SENCE'],[1,'convertir mis datos en decisiones'],[2,'contratar a la persona correcta'],[3,'automatizar el trabajo repetitivo'],[0,'un curso a la medida para mi área'],[1,'un tablero de gestión para la gerencia'],[2,'encontrar una jefatura para mi equipo'],[3,'que los reportes se hagan solos']];
