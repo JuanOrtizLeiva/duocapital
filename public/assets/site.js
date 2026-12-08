@@ -5,7 +5,6 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const Z=[{k:'cap',n:'Duocapital Capacitaciones'},{k:'con',n:'Duocapital Consultoría'},{k:'tal',n:'Duocapital Talento'},{k:'lab',n:'Duocapital Labs'}];
-const C={ink:'#0e1116',cap:'#ff9f1c',con:'#2d5bff',tal:'#d92d45',lab:'#008765'};
 const root=document.documentElement,hero=$('#hero');
 const ENDPOINT='https://contacto.duocapital.cl/enviar';
 
@@ -26,62 +25,21 @@ d.addEventListener('mouseenter',()=>{if(wide.matches)openDoor(i)});
 d.addEventListener('focusin',()=>openDoor(i));
 d.addEventListener('click',()=>openDoor(i));
 });
-$$('[data-z]').forEach(a=>{if(a.closest('.zl')||a.closest('.res'))return;a.addEventListener('click',()=>{const z=+a.dataset.z;if(a.getAttribute('href')==='#contacto'){fa.value=z;upF()}else{openDoor(z)}closeMenu()})});
+$$('[data-z]').forEach(a=>{if(a.closest('.zs')||a.closest('.res'))return;a.addEventListener('click',()=>{const z=+a.dataset.z;if(a.getAttribute('href')==='#contacto'){fa.value=z;upF()}else{openDoor(z)}closeMenu()})});
 $$('#nav a').forEach(a=>a.addEventListener('click',closeMenu));
 
-/* campo de barras */
-const cv=$('#field'),cx=cv.getContext('2d');
-let W=0,H=0,BW=9,IG=5,pairs=[],mx=null,hov=-1,rtZ=-1,autoZ=0,vis=false,raf=0;
-let t0=null;const boost=[0,0,0,0];
-const seed=n=>{let s=11;return Array.from({length:n},()=>(s=s*16807%2147483647)/2147483647)};
-const layout=()=>{
-const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);
-W=r.width;H=r.height;if(!W||!H)return;
-cv.width=Math.round(W*d);cv.height=Math.round(H*d);cx.setTransform(d,0,0,d,0,0);
-const sm=W<700;BW=sm?6:10;IG=sm?3:5;const pg=sm?7:10,pw=BW*2+IG+pg,zw=W/4,zg=sm?12:28;
-const per=Math.max(2,Math.floor((zw-zg+pg)/pw)),rnd=seed(per*4);pairs=[];
-for(let z=0;z<4;z++){const span=per*pw-pg,x0=z*zw+(zw-span)/2;for(let k=0;k<per;k++){const g=z*per+k;pairs.push({z,x:x0+k*pw,g,r:rnd[g]})}}
-draw(performance.now());
-};
-const bar=(x,y,w,h)=>{if(h<1)return;cx.beginPath();if(cx.roundRect)cx.roundRect(x,y,w,h,w/2);else cx.rect(x,y,w,h);cx.fill()};
-function draw(now){
-if(t0===null&&vis&&W)t0=now;
-const t=t0===null?0:(now-t0)/1000,tg=[0,0,0,0];let dim=0;
-if(hov>=0){tg[hov]=1;dim=.72}else if(rtZ>=0){tg[rtZ]=1;dim=.72}else if(autoZ>=0){tg[autoZ]=.45;dim=.25}
-for(let z=0;z<4;z++)boost[z]+=RM?tg[z]-boost[z]:(tg[z]-boost[z])*.07;
-const f=Math.max(...boost);
-cx.clearRect(0,0,W,H);
-for(const p of pairs){
-const k=RM?1:Math.min(1,Math.max(0,(t-.1-p.g*.012)/1.1)),e=1-(1-k)**3;
-let v=.3+.4*p.r,gm=0;
-if(!RM)v+=.03*Math.sin(t*.75+p.g*.4);
-if(mx!==null){const dx=p.x+BW-mx;gm=Math.exp(-(dx*dx)/24200);v+=.3*gm}
-v=Math.min(.97,v+.2*boost[p.z])*e;
-const th=H*v,sh=th*.618,a=Math.max(.12,1-dim*(f-boost[p.z]));
-cx.globalAlpha=(.5+.5*boost[p.z])*a;cx.fillStyle=C[Z[p.z].k];bar(p.x,H-sh,BW,sh);
-cx.globalAlpha=Math.min(1,.1+.78*boost[p.z]*a+.5*gm);cx.fillStyle=C.ink;bar(p.x+BW+IG,H-th,BW,th);
-}
-cx.globalAlpha=1;
-}
-const loop=now=>{draw(now);raf=vis&&!document.hidden?requestAnimationFrame(loop):0};
-const kick=()=>{if(RM)draw(performance.now());else if(!raf&&vis&&!document.hidden)raf=requestAnimationFrame(loop)};
-new ResizeObserver(layout).observe(cv);
-new IntersectionObserver(es=>{vis=es[0].isIntersecting;kick()}).observe(cv);
-document.addEventListener('visibilitychange',kick);
-const zl=$$('#zl button');
-const setZL=i=>zl.forEach((b,j)=>b.classList.toggle('on',j===i));
-const zoneAt=x=>Math.min(3,Math.max(0,Math.floor(x/(W/4))));
-cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;hov=zoneAt(mx);setZL(hov);kick()});
-cv.addEventListener('pointerleave',()=>{mx=null;hov=-1;setZL(-1);kick()});
-cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect();openDoor(zoneAt(e.clientX-r.left),true)});
-zl.forEach((b,i)=>{b.addEventListener('mouseenter',()=>{hov=i;setZL(i);kick()});b.addEventListener('mouseleave',()=>{hov=-1;setZL(-1);kick()});b.addEventListener('focus',()=>{hov=i;setZL(i);kick()});b.addEventListener('blur',()=>{hov=-1;setZL(-1);kick()});b.addEventListener('click',()=>openDoor(i,true))});
+/* los cuatro símbolos */
+const zs=$('#zl'),zb=$$('#zl button');
+let hov=-1,rtZ=-1,autoZ=0;
+const paint=()=>{const a=hov>=0?hov:rtZ;zb.forEach((b,j)=>{b.classList.toggle('on',j===a);b.classList.toggle('au',a<0&&j===autoZ)});zs.classList.toggle('act',a>=0)};
+zb.forEach((b,i)=>{b.addEventListener('mouseenter',()=>{hov=i;paint()});b.addEventListener('mouseleave',()=>{hov=-1;paint()});b.addEventListener('focus',()=>{hov=i;paint()});b.addEventListener('blur',()=>{hov=-1;paint()});b.addEventListener('click',()=>openDoor(i,true))});
 
 /* frase que rota (se detiene con movimiento reducido) */
 const NEEDS=[[0,'capacitar a mi equipo con franquicia SENCE'],[1,'convertir mis datos en decisiones'],[2,'contratar a la persona correcta'],[3,'automatizar el trabajo repetitivo'],[0,'un curso a la medida para mi área'],[1,'un tablero de gestión para la gerencia'],[2,'encontrar una jefatura para mi equipo'],[3,'que los reportes se hagan solos']];
 const tw=$('#tw');
 const setZC=z=>hero.style.setProperty('--zc',`var(--${Z[z].k})`);
 const cycle=i=>{
-const [z]=NEEDS[i];autoZ=z;if(rtZ<0)setZC(z);kick();
+const [z]=NEEDS[i];autoZ=z;if(rtZ<0)setZC(z);paint();
 if(RM)return;
 setTimeout(()=>{const j=(i+1)%NEEDS.length;tw.classList.add('out');setTimeout(()=>{tw.textContent=NEEDS[j][1];tw.classList.remove('out');cycle(j)},400)},4600);
 };
@@ -103,7 +61,7 @@ const sc=KW.map(l=>l.reduce((a,[w,p])=>a+(v.includes(w)?p:0),0)),best=v.length<3
 const z=best>0?sc.indexOf(best):-1;
 const alt=z<0?null:sc.map((s,i)=>[s,i]).filter(([s,i])=>i!==z&&s>0).sort((a,b)=>b[0]-a[0])[0];
 const key=best<0?'ex':z<0?'none':z+'-'+(alt?alt[1]:'');
-rtZ=z;setZC(z>=0?z:autoZ);kick();
+rtZ=z;setZC(z>=0?z:autoZ);paint();
 if(key===lastKey)return;lastKey=key;
 if(best<0){res.innerHTML='<small>Prueba con</small><div class="chips">'+EX.map((e,i)=>`<button type="button" class="chip" data-e="${i}">${e}</button>`).join('')+'</div>';$$('.chip',res).forEach(b=>b.addEventListener('click',()=>{q.value=EX[+b.dataset.e];renderRes();q.focus()}));return}
 if(z<0){res.innerHTML='<div class="rec"><span class="rs"></span><div><b>Aún no lo tenemos claro</b><p>Cuéntanos un poco más o escríbenos, y te derivamos al equipo correcto.</p><a class="go2" href="#contacto">Escribir al equipo →</a></div></div>';return}

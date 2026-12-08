@@ -72,15 +72,27 @@ html:not(.js) .hd .w{height:auto;flex-wrap:wrap;padding-block:12px}html:not(.js)
 .alt{font-size:14px!important;margin-top:10px!important}.alt button{all:unset;cursor:pointer;font-weight:600;color:var(--ink);text-decoration:underline}
 .go2:focus-visible,.alt button:focus-visible{outline:3px solid var(--con);outline-offset:3px;border-radius:4px}
 .fw{margin-top:clamp(28px,3.4vw,44px)}
-#field{display:block;width:100%;height:clamp(170px,16.5vw,236px);cursor:pointer;touch-action:pan-y}
-.zl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
-.zl button{all:unset;box-sizing:border-box;cursor:pointer;padding:14px max(8px,1.4vw) 20px;display:flex;flex-direction:column;gap:2px;border-top:3px solid transparent;margin-top:-2px;transition:border-color .25s}
-.zl button:hover,.zl button.on{border-color:var(--c)}
-.zl button:focus-visible{outline:3px solid var(--c);outline-offset:-3px}
-.zl b{font-size:clamp(14px,1.2vw,17px);font-weight:600}
-.zl span{color:var(--mut);font-size:13px}
+.zs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.4vw,20px)}
+.zs button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:clamp(18px,2vw,28px) 8px clamp(16px,1.8vw,24px);border-radius:24px;transition:background-color .3s,opacity .3s}
+.zs .sy{display:flex;align-items:flex-end;gap:clamp(6px,.8vw,12px);height:clamp(84px,11vw,160px);margin-bottom:clamp(10px,1.4vw,18px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.zs .sy i{display:block;width:clamp(14px,1.9vw,26px);border-radius:999px;transform-origin:50% 100%}
+.zs .s{height:61.8%;background:var(--c)}.zs .t{height:100%;background:var(--ink)}
+.zs button:hover,.zs button.on{background:var(--tint)}
+.zs button:hover .sy,.zs button.on .sy{transform:translateY(-8px)}
+.zs button.au .sy{transform:translateY(-4px)}
+.zs.act button:not(.on){opacity:.45}
+.zs button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.zs .zn{display:flex;flex-direction:column;gap:3px;line-height:1.35;font-size:11px}
+.zs .zd{color:var(--mut);font-size:13px;margin-top:4px}
+.js .zs .sy i{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+.js .zs .sy .s{animation-delay:.15s}
+.js .zs button:nth-child(2) .t{animation-delay:.08s}.js .zs button:nth-child(2) .s{animation-delay:.23s}
+.js .zs button:nth-child(3) .t{animation-delay:.16s}.js .zs button:nth-child(3) .s{animation-delay:.31s}
+.js .zs button:nth-child(4) .t{animation-delay:.24s}.js .zs button:nth-child(4) .s{animation-delay:.39s}
+@keyframes up{from{transform:scaleY(0)}}
+@media(max-width:1000px){.zs .zn{font-size:10px}}
 @media(max-width:1000px){.hg{grid-template-columns:minmax(0,1fr);align-items:start}}
-@media(max-width:600px){.zl span,.zl .dz{display:none}.zl b{font-size:11.5px;letter-spacing:-.01em}.zl button{padding-inline:3px;text-align:center;align-items:center}.cta{flex-direction:column}.hero{display:flex;flex-direction:column}.hero>.hg{display:contents}.hero>.hg>div{width:calc(100% - 32px);margin-inline:auto}.hero>.hg>.rt{order:3;margin-top:28px}.fw{order:2}}
+@media(max-width:600px){.zs .zd,.zs .dz{display:none}.zs .zn{font-family:Inter,system-ui,sans-serif;letter-spacing:-.01em;text-transform:none;font-size:11.5px;font-weight:600}.zs button{padding-inline:2px;border-radius:16px}.cta{flex-direction:column}.hero{display:flex;flex-direction:column}.hero>.hg{display:contents}.hero>.hg>div{width:calc(100% - 32px);margin-inline:auto}.hero>.hg>.rt{order:3;margin-top:28px}.fw{order:2}}
 
 /* puertas: sin JS o en pantallas < 1100 px se ven todas abiertas en grilla 2x2 / 1 */
 .doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:clamp(32px,4vw,52px)}
