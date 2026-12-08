@@ -11,7 +11,7 @@ BASE = pathlib.Path(__file__).resolve().parent.parent
 PUB = BASE / "public"
 AUTODIAG = "https://tecnipro.cl"   # pendiente: URL real del Autodiagnóstico 2026
 
-Z = [("cap", "Tecnipro"), ("con", "Consultores"), ("tal", "Talento"), ("lab", "Labs")]
+Z = [("cap", "Duocapital Capacitaciones"), ("con", "Duocapital Consultoría"), ("tal", "Duocapital Talento"), ("lab", "Duocapital Labs")]
 
 SEC = [
     ("Sector público", "Equipos que deben rendir cuentas con datos, compras que pasan por licitación y plazos que no esperan.",

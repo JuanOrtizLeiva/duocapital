@@ -4,7 +4,7 @@
 'use strict';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const Z=[{k:'cap',n:'Tecnipro',a:'Capacitación'},{k:'con',n:'Consultores',a:'Consultoría'},{k:'tal',n:'Talento',a:'Selección'},{k:'lab',n:'Labs',a:'Automatización'}];
+const Z=[{k:'cap',n:'Duocapital Capacitaciones'},{k:'con',n:'Duocapital Consultoría'},{k:'tal',n:'Duocapital Talento'},{k:'lab',n:'Duocapital Labs'}];
 const C={ink:'#0e1116',cap:'#ff9f1c',con:'#2d5bff',tal:'#d92d45',lab:'#008765'};
 const root=document.documentElement,hero=$('#hero');
 const ENDPOINT='https://contacto.duocapital.cl/enviar';
@@ -107,7 +107,7 @@ rtZ=z;setZC(z>=0?z:autoZ);kick();
 if(key===lastKey)return;lastKey=key;
 if(best<0){res.innerHTML='<small>Prueba con</small><div class="chips">'+EX.map((e,i)=>`<button type="button" class="chip" data-e="${i}">${e}</button>`).join('')+'</div>';$$('.chip',res).forEach(b=>b.addEventListener('click',()=>{q.value=EX[+b.dataset.e];renderRes();q.focus()}));return}
 if(z<0){res.innerHTML='<div class="rec"><span class="rs"></span><div><b>Aún no lo tenemos claro</b><p>Cuéntanos un poco más o escríbenos, y te derivamos al equipo correcto.</p><a class="go2" href="#contacto">Escribir al equipo →</a></div></div>';return}
-res.innerHTML=`<div class="rec" style="--c:var(--${Z[z].k})"><span class="rs"></span><div><small style="margin:0">Te recomendamos</small><b>${Z[z].n} · ${Z[z].a}</b><p>${DESC[z]}</p><button type="button" class="go2" data-g="${z}">Ver este camino →</button>${alt?`<p class="alt">También podría ayudarte <button type="button" data-g="${alt[1]}">${Z[alt[1]].n}</button></p>`:''}</div></div>`;
+res.innerHTML=`<div class="rec" style="--c:var(--${Z[z].k})"><span class="rs"></span><div><small style="margin:0">Te recomendamos</small><b>${Z[z].n}</b><p>${DESC[z]}</p><button type="button" class="go2" data-g="${z}">Ver este camino →</button>${alt?`<p class="alt">También podría ayudarte <button type="button" data-g="${alt[1]}">${Z[alt[1]].n}</button></p>`:''}</div></div>`;
 $$('button[data-g]',res).forEach(b=>b.addEventListener('click',()=>openDoor(+b.dataset.g,true)));
 };
 q.addEventListener('input',renderRes);
